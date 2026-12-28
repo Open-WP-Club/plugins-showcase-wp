@@ -12,6 +12,8 @@
  * License URI: http://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain: plugins-showcase
  * Domain Path: /languages
+ * Requires at least: 6.8
+ * Requires PHP: 8.2
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
