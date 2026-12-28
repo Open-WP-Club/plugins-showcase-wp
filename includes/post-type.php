@@ -95,8 +95,8 @@ class Plugins_Showcase_Post_Type {
 
         // Action buttons (right side)
         if ( $github_url ) {
-            // WordPress Playground
-            $playground_url = 'https://playground.wordpress.net/?plugin=' . urlencode( $github_url );
+            // WordPress Playground (Live Preview).
+            $playground_url = self::playground_url( $github_url, is_array( $release ) ? $release : array(), is_array( $requirements ) ? $requirements : array() );
             $output .= '<a href="' . esc_url( $playground_url ) . '" class="plugins-showcase-action-btn" target="_blank" rel="noopener">';
             $output .= '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path></svg>';
             $output .= ' ' . esc_html__( 'Live Preview', 'plugins-showcase' ) . '</a>';
@@ -200,6 +200,66 @@ class Plugins_Showcase_Post_Type {
     /**
      * Register Custom Post Type
      */
+    /**
+     * Playground link that installs this plugin. Playground's ?plugin= takes
+     * only WordPress.org slugs, so a GitHub URL there opened Playground without
+     * the plugin; a blueprint in the URL fragment installs it instead. The
+     * release zip is preferred because it carries built files (vendor/,
+     * build/) that a source checkout lacks; plugins listed in Requires
+     * Plugins are installed from WordPress.org first so it can activate.
+     *
+     * @param string $github_url   Repository URL.
+     * @param array  $release      Latest release data (download_url).
+     * @param array  $requirements Parsed plugin header (requires_plugins).
+     * @return string
+     */
+    public static function playground_url( $github_url, array $release = array(), array $requirements = array() ) {
+        $steps = array();
+
+        $dependencies = array_filter( array_map( 'trim', explode( ',', (string) ( $requirements['requires_plugins'] ?? '' ) ) ) );
+        foreach ( $dependencies as $slug ) {
+            if ( preg_match( '/^[a-z0-9-]+$/', $slug ) ) {
+                $steps[] = array(
+                    'step'       => 'installPlugin',
+                    'pluginData' => array(
+                        'resource' => 'wordpress.org/plugins',
+                        'slug'     => $slug,
+                    ),
+                );
+            }
+        }
+
+        $download_url = (string) ( $release['download_url'] ?? '' );
+        if ( preg_match( '#^https://github\.com/[^/]+/[^/]+/releases/download/#', $download_url ) ) {
+            $plugin_data = array(
+                'resource' => 'url',
+                'url'      => $download_url,
+            );
+        } else {
+            // A source checkout (no release zip): fine for plugins without a build step.
+            $plugin_data = array(
+                'resource' => 'git:directory',
+                'url'      => $github_url,
+                'ref'      => 'HEAD',
+            );
+        }
+
+        $steps[] = array(
+            'step'       => 'installPlugin',
+            'pluginData' => $plugin_data,
+            'options'    => array( 'activate' => true ),
+        );
+
+        $blueprint = array(
+            'landingPage' => '/wp-admin/plugins.php',
+            'login'       => true,
+            'steps'       => $steps,
+        );
+
+        // Base64 keeps the JSON intact through esc_url(), which strips quotes and braces.
+        return 'https://playground.wordpress.net/#' . base64_encode( wp_json_encode( $blueprint, JSON_UNESCAPED_SLASHES ) );
+    }
+
     public function register_post_type() {
         $labels = array(
             'name'               => __( 'Plugins', 'plugins-showcase' ),

@@ -480,6 +480,8 @@ class Plugins_Showcase_GitHub_API {
                 'requires_wp'  => 'Requires at least',
                 'tested_wp'    => 'Tested up to',
                 'version'      => 'Version',
+                // Dependencies, so the Live Preview blueprint can install them.
+                'requires_plugins' => 'Requires Plugins',
             );
 
             $result = array();
