@@ -121,7 +121,7 @@ class Plugins_Showcase_Post_Type {
                 $output .= '<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M2.75 14A1.75 1.75 0 011 12.25v-2.5a.75.75 0 011.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 00.25-.25v-2.5a.75.75 0 011.5 0v2.5A1.75 1.75 0 0113.25 14H2.75z"></path><path d="M7.25 7.689V2a.75.75 0 011.5 0v5.689l1.97-1.969a.749.749 0 111.06 1.06l-3.25 3.25a.749.749 0 01-1.06 0L4.22 6.78a.749.749 0 111.06-1.06l1.97 1.969z"></path></svg>';
                 $output .= ' ' . esc_html__( 'Download', 'plugins-showcase' );
                 if ( ! empty( $release['tag_name'] ) ) {
-                    $output .= ' <span class="plugins-showcase-version-tag">v' . esc_html( $release['tag_name'] ) . '</span>';
+                    $output .= ' <span class="plugins-showcase-version-tag">v' . esc_html( ltrim( $release['tag_name'], 'vV' ) ) . '</span>';
                 }
                 $output .= '</a>';
             }
@@ -185,7 +185,7 @@ class Plugins_Showcase_Post_Type {
         if ( empty( trim( strip_tags( $content ) ) ) ) {
             $readme = get_post_meta( $post_id, '_github_readme', true );
             if ( ! empty( $readme ) ) {
-                $output .= '<div class="plugins-showcase-readme">' . $readme . '</div>';
+                $output .= '<div class="plugins-showcase-readme">' . wp_kses_post( $readme ) . '</div>';
             }
         } else {
             $output .= '<div class="plugins-showcase-readme">' . $content . '</div>';
@@ -433,6 +433,10 @@ class Plugins_Showcase_Post_Type {
      * Create or update plugin from GitHub data
      */
     public static function create_or_update( $repo_data, $readme_html = '' ) {
+        // The README is HTML from GitHub, or from the fallback parser that
+        // passes raw HTML through: keep only what a post may contain.
+        $readme_html = wp_kses_post( $readme_html );
+
         $existing = self::get_by_repo( $repo_data['full_name'] );
 
         $post_data = array(

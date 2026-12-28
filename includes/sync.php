@@ -33,8 +33,10 @@ class Plugins_Showcase_Sync {
         add_action( 'plugins_showcase_scheduled_sync', array( $this, 'cron_sync' ) );
         add_filter( 'cron_schedules', array( $this, 'add_cron_intervals' ) );
 
-        // Schedule cron on settings save
+        // Schedule cron on settings save; the first save adds the option
+        // instead of updating it.
         add_action( 'update_option_plugins_showcase_sync_frequency', array( $this, 'schedule_cron' ), 10, 2 );
+        add_action( 'add_option_plugins_showcase_sync_frequency', array( $this, 'schedule_cron_added' ), 10, 2 );
     }
 
     /**
@@ -66,6 +68,13 @@ class Plugins_Showcase_Sync {
         if ( $new_value && $new_value !== 'disabled' ) {
             wp_schedule_event( time(), $new_value, 'plugins_showcase_scheduled_sync' );
         }
+    }
+
+    /**
+     * Schedule the cron when the frequency option is saved the first time.
+     */
+    public function schedule_cron_added( $option, $value ) {
+        $this->schedule_cron( null, $value );
     }
 
     /**

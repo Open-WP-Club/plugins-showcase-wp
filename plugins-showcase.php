@@ -5,7 +5,7 @@
  * Tested up to: 7.1.4
  * Plugin URI: https://github.com/Open-WP-Club/plugins-showcase-wp
  * Description: Display GitHub organization repositories as plugin showcase pages with search and Gutenberg blocks.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Author: OpenWPClub.com
  * Author URI: https://OpenWPClub.com
  * License: GPL-2.0+
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'PLUGINS_SHOWCASE_VERSION', '1.1.0' );
+define( 'PLUGINS_SHOWCASE_VERSION', '1.1.1' );
 define( 'PLUGINS_SHOWCASE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'PLUGINS_SHOWCASE_URL', plugin_dir_url( __FILE__ ) );
 
@@ -95,5 +95,6 @@ register_activation_hook( __FILE__, function() {
 
 // Deactivation hook
 register_deactivation_hook( __FILE__, function() {
+    wp_clear_scheduled_hook( 'plugins_showcase_scheduled_sync' );
     flush_rewrite_rules();
 } );

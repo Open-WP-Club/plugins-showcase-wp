@@ -333,11 +333,30 @@ class Plugins_Showcase_GitHub_API {
             return null;
         }
 
+        // The zip attached to the release is the installable plugin; the
+        // source zipball unpacks to "org-repo-sha/" and lacks built files.
+        $download_url = '';
+        $zips = array_filter( $release['assets'] ?? array(), function( $asset ) {
+            return isset( $asset['name'], $asset['browser_download_url'] ) && preg_match( '/\.zip$/i', $asset['name'] );
+        } );
+        foreach ( $zips as $asset ) {
+            if ( strcasecmp( $asset['name'], $repo . '.zip' ) === 0 ) {
+                $download_url = $asset['browser_download_url'];
+                break;
+            }
+        }
+        if ( '' === $download_url && $zips ) {
+            $download_url = reset( $zips )['browser_download_url'];
+        }
+        if ( '' === $download_url ) {
+            $download_url = $release['zipball_url'] ?? '';
+        }
+
         return array(
             'tag_name'     => $release['tag_name'] ?? '',
             'name'         => $release['name'] ?? $release['tag_name'] ?? '',
             'published_at' => $release['published_at'] ?? '',
-            'download_url' => $release['zipball_url'] ?? '',
+            'download_url' => $download_url,
             'html_url'     => $release['html_url'] ?? '',
             'body'         => $release['body'] ?? '',
         );
@@ -420,21 +439,40 @@ class Plugins_Showcase_GitHub_API {
      * Get plugin header from main PHP file
      */
     public function get_plugin_header( $org, $repo ) {
-        // Try common plugin file names
-        $files = array(
-            "{$repo}.php",
-            'plugin.php',
-            'index.php',
-        );
+        // The main file is the root PHP file with a "Plugin Name:" header;
+        // its name rarely matches the repository's.
+        $files = array();
+        $root  = $this->request( "/repos/{$org}/{$repo}/contents/" );
+        if ( ! is_wp_error( $root ) && is_array( $root ) ) {
+            foreach ( $root as $entry ) {
+                if ( isset( $entry['type'], $entry['name'] ) && 'file' === $entry['type'] && preg_match( '/\.php$/i', $entry['name'] ) ) {
+                    $files[] = $entry['name'];
+                }
+            }
+        }
+        // Likely names first, then the rest, and never more than eight requests.
+        usort( $files, function( $a, $b ) use ( $repo ) {
+            $rank = function( $name ) use ( $repo ) {
+                if ( strcasecmp( $name, $repo . '.php' ) === 0 ) {
+                    return 0;
+                }
+                return in_array( strtolower( $name ), array( 'index.php', 'uninstall.php' ), true ) ? 2 : 1;
+            };
+            return $rank( $a ) - $rank( $b );
+        } );
+        $files = array_slice( $files, 0, 8 );
 
         foreach ( $files as $filename ) {
-            $file = $this->request( "/repos/{$org}/{$repo}/contents/{$filename}" );
+            $file = $this->request( "/repos/{$org}/{$repo}/contents/" . rawurlencode( $filename ) );
 
             if ( is_wp_error( $file ) || ! isset( $file['content'] ) ) {
                 continue;
             }
 
             $content = base64_decode( $file['content'] );
+            if ( ! preg_match( '/^[ \t\/*#@]*Plugin Name:/mi', $content ) ) {
+                continue;
+            }
 
             // Parse WordPress plugin header
             $headers = array(
@@ -446,14 +484,12 @@ class Plugins_Showcase_GitHub_API {
 
             $result = array();
             foreach ( $headers as $key => $header ) {
-                if ( preg_match( '/\*\s*' . preg_quote( $header, '/' ) . ':\s*(.+)/i', $content, $matches ) ) {
+                if ( preg_match( '/^[ \t\/*#@]*' . preg_quote( $header, '/' ) . ':\s*(.+)$/mi', $content, $matches ) ) {
                     $result[ $key ] = trim( $matches[1] );
                 }
             }
 
-            if ( ! empty( $result ) ) {
-                return $result;
-            }
+            return $result ? $result : null;
         }
 
         return null;
