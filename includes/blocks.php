@@ -129,6 +129,8 @@ class Plugins_Showcase_Blocks {
      * Render Plugins Grid Block
      */
     public function render_plugins_grid( $attributes ) {
+        Plugins_Showcase::load_frontend_assets();
+
         $columns = isset( $attributes['columns'] ) ? absint( $attributes['columns'] ) : 3;
         $per_page = isset( $attributes['perPage'] ) ? absint( $attributes['perPage'] ) : 12;
         $show_search = isset( $attributes['showSearch'] ) ? $attributes['showSearch'] : true;
@@ -273,6 +275,8 @@ class Plugins_Showcase_Blocks {
      * Render Single Plugin Block
      */
     public function render_single_plugin( $attributes ) {
+        Plugins_Showcase::load_frontend_assets();
+
         $plugin_id = isset( $attributes['pluginId'] ) ? absint( $attributes['pluginId'] ) : 0;
         $show_readme = isset( $attributes['showReadme'] ) ? $attributes['showReadme'] : true;
         $show_meta = isset( $attributes['showMeta'] ) ? $attributes['showMeta'] : true;
