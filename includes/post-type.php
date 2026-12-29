@@ -331,9 +331,7 @@ class Plugins_Showcase_Post_Type {
      * Load custom single template
      */
     public function load_single_template( $template ) {
-        global $post;
-
-        if ( $post->post_type === self::POST_TYPE ) {
+        if ( is_singular( self::POST_TYPE ) ) {
             $custom_template = PLUGINS_SHOWCASE_PATH . 'templates/single-plugin.php';
             if ( file_exists( $custom_template ) ) {
                 return $custom_template;

@@ -5,7 +5,7 @@
  * Tested up to: 7.1.4
  * Plugin URI: https://github.com/Open-WP-Club/plugins-showcase-wp
  * Description: Display GitHub organization repositories as plugin showcase pages with search and Gutenberg blocks.
- * Version: 1.1.2
+ * Version: 1.1.3
  * Author: OpenWPClub.com
  * Author URI: https://OpenWPClub.com
  * License: GPL-2.0+
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'PLUGINS_SHOWCASE_VERSION', '1.1.2' );
+define( 'PLUGINS_SHOWCASE_VERSION', '1.1.3' );
 define( 'PLUGINS_SHOWCASE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'PLUGINS_SHOWCASE_URL', plugin_dir_url( __FILE__ ) );
 
@@ -62,15 +62,64 @@ class Plugins_Showcase {
         load_plugin_textdomain( 'plugins-showcase', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
     }
 
+    /**
+     * Register the front-end assets, and load them in the head on the
+     * screens that show the plugin's markup: a single showcase plugin, the
+     * showcase archive, or a post or page that holds one of the blocks.
+     */
     public function enqueue_frontend_assets() {
-        wp_enqueue_style(
+        self::register_frontend_assets();
+
+        if ( self::page_needs_assets() ) {
+            self::load_frontend_assets();
+        }
+    }
+
+    /**
+     * Load the front-end assets. The block render callbacks call this too,
+     * so a block placed in a widget area or a block theme template still
+     * gets them (printed in the footer).
+     */
+    public static function load_frontend_assets() {
+        self::register_frontend_assets();
+        wp_enqueue_style( 'plugins-showcase-frontend' );
+        wp_enqueue_script( 'plugins-showcase-frontend' );
+    }
+
+    /**
+     * Whether the current request shows the plugin's markup in its main content.
+     */
+    private static function page_needs_assets() {
+        if ( is_singular( Plugins_Showcase_Post_Type::POST_TYPE ) || is_post_type_archive( Plugins_Showcase_Post_Type::POST_TYPE ) ) {
+            return true;
+        }
+
+        if ( ! is_singular() ) {
+            return false;
+        }
+
+        $post = get_queried_object();
+
+        return $post instanceof WP_Post
+            && ( has_block( 'plugins-showcase/plugins-grid', $post ) || has_block( 'plugins-showcase/single-plugin', $post ) );
+    }
+
+    /**
+     * Register the front-end script and stylesheet.
+     */
+    private static function register_frontend_assets() {
+        if ( wp_script_is( 'plugins-showcase-frontend', 'registered' ) ) {
+            return;
+        }
+
+        wp_register_style(
             'plugins-showcase-frontend',
             PLUGINS_SHOWCASE_URL . 'assets/css/frontend.css',
             array(),
             PLUGINS_SHOWCASE_VERSION
         );
 
-        wp_enqueue_script(
+        wp_register_script(
             'plugins-showcase-frontend',
             PLUGINS_SHOWCASE_URL . 'assets/js/frontend.js',
             array(),
