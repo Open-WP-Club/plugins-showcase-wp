@@ -51,6 +51,15 @@ class Plugins_Showcase_Admin {
         );
 
         // Organization
+        register_setting(
+            'plugins_showcase_settings',
+            'plugins_showcase_keep_data',
+            array(
+                'type'              => 'string',
+                'default'           => 'no',
+                'sanitize_callback' => static fn( $value ) => 'yes' === $value ? 'yes' : 'no',
+            )
+        );
         register_setting( 'plugins_showcase_settings', 'plugins_showcase_github_org', array(
             'type'              => 'string',
             'sanitize_callback' => array( 'Plugins_Showcase_GitHub_API', 'parse_organization' ),
@@ -413,6 +422,16 @@ class Plugins_Showcase_Admin {
                             <th scope="row"><?php esc_html_e( 'Display', 'plugins-showcase' ); ?></th>
                             <td>
                                 <label><input type="checkbox" name="plugins_showcase_show_categories" value="1" <?php checked( get_option( 'plugins_showcase_show_categories', true ) ); ?>> <?php esc_html_e( 'Show categories', 'plugins-showcase' ); ?></label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><?php esc_html_e( 'Uninstall', 'plugins-showcase' ); ?></th>
+                            <td>
+                                <label>
+                                    <input type="checkbox" name="plugins_showcase_keep_data" value="yes" <?php checked( 'yes', get_option( 'plugins_showcase_keep_data' ) ); ?> />
+                                    <?php esc_html_e( 'Keep data when the plugin is deleted', 'plugins-showcase' ); ?>
+                                </label>
+                                <p class="description"><?php esc_html_e( 'When unticked, deleting the plugin from the Plugins screen also removes its settings and data.', 'plugins-showcase' ); ?></p>
                             </td>
                         </tr>
                     </table>
