@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpcs-baseline version="3.13.6">
+<violation file="admin/admin.php" sniff="WordPress.Files.FileName.InvalidClassFileName" signature="3d54fbc170cb22072be380291f59cb1031f54870"/>
+<violation file="admin/admin.php" sniff="WordPress.WP.I18n.MissingTranslatorsComment" signature="196dd040c0f2c3876686773b9c70f3be940ab303"/>
+<violation file="includes/blocks.php" sniff="Squiz.PHP.EmbeddedPhp.ContentAfterOpen" signature="0f26922bcdb268b3fabcc5309f8d7154baa1278c"/>
+<violation file="includes/blocks.php" sniff="Squiz.PHP.EmbeddedPhp.ContentBeforeEnd" signature="e592b207d8a8cbe27595752ca4e3eba429092e25"/>
+<violation file="includes/blocks.php" sniff="WordPress.Files.FileName.InvalidClassFileName" signature="3d54fbc170cb22072be380291f59cb1031f54870"/>
+<violation file="includes/blocks.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound" signature="00c358eeb128ce9a42c595d146644488014481d6"/>
+<violation file="includes/blocks.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="cfa0e1434c59d5175a884869a546b1d208259267"/>
+<violation file="includes/blocks.php" sniff="WordPress.Security.EscapeOutput.OutputNotEscaped" signature="00c358eeb128ce9a42c595d146644488014481d6"/>
+<violation file="includes/blocks.php" sniff="WordPress.Security.EscapeOutput.OutputNotEscaped" signature="c3e38943fd48c8d21944cf0869c754c920f790af"/>
+<violation file="includes/github-api.php" sniff="Squiz.PHP.DisallowSizeFunctionsInLoops.Found" signature="74b293e4215749943097be541a4bb586521ed717"/>
+<violation file="includes/github-api.php" sniff="WordPress.Files.FileName.InvalidClassFileName" signature="3d54fbc170cb22072be380291f59cb1031f54870"/>
+<violation file="includes/github-api.php" sniff="WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode" signature="5d64e05c0341c7badcd98292e142d7eded9eac23"/>
+<violation file="includes/github-api.php" sniff="WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode" signature="6860ba870faead49a5ea11e9c192258709dfe226"/>
+<violation file="includes/github-api.php" sniff="WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode" signature="f5f16360c82bb5747a7b90651d5f0cf913122e29"/>
+<violation file="includes/github-api.php" sniff="WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode" signature="fbc8b6807a0b7e6cbea3e7d50c08e52d9fd2b2b4"/>
+<violation file="includes/github-api.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="1425646799a4fe4f7a9b1f64e5e17fb6a33441b8"/>
+<violation file="includes/github-api.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="4d563eb5b5dd533017945cc71bd4a79ef0bd3f19"/>
+<violation file="includes/github-api.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="a55d17c539e2840be770d5000ec9e5cfbead8d68"/>
+<violation file="includes/github-api.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="bb72876a68a3c096a5a359e43f90d916ea274861"/>
+<violation file="includes/github-api.php" sniff="WordPress.WP.AlternativeFunctions.json_encode_json_encode" signature="2ce3661a6f02cbff5ce116416f7a68f48d3fea07"/>
+<violation file="includes/post-type.php" sniff="Squiz.PHP.CommentedOutCode.Found" signature="e1ec3c786e9f4c5039c365b047e20e3542667e8a"/>
+<violation file="includes/post-type.php" sniff="WordPress.DateTime.CurrentTimeTimestamp.Requested" signature="79144718388f1b7b6b8865047c3189beff08764e"/>
+<violation file="includes/post-type.php" sniff="WordPress.Files.FileName.InvalidClassFileName" signature="3d54fbc170cb22072be380291f59cb1031f54870"/>
+<violation file="includes/post-type.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound" signature="a676cc14f92f506e71120fe3fbc5cfbf0fd3028e"/>
+<violation file="includes/post-type.php" sniff="WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode" signature="2fbff01ba0ad47e149520905c4c03081fbab055a"/>
+<violation file="includes/post-type.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="43e8220b6567768b22d27bbe2ed2f4aafac7b60f"/>
+<violation file="includes/post-type.php" sniff="WordPress.WP.AlternativeFunctions.strip_tags_strip_tags" signature="301d24e2972f44f22fcd65f23349255f135f728b"/>
+<violation file="includes/post-type.php" sniff="WordPress.WP.I18n.MissingTranslatorsComment" signature="6d9f8f733aa1d4b13584ea905d86a8d1ac24cc53"/>
+<violation file="includes/post-type.php" sniff="WordPress.WP.I18n.MissingTranslatorsComment" signature="ba48fe769e15c8ad64d7d7e1b78bc4bd32c81ab8"/>
+<violation file="includes/post-type.php" sniff="WordPress.WP.I18n.MissingTranslatorsComment" signature="fee374aec894bc35c0211e49eeca3759f1aada37"/>
+<violation file="includes/sync.php" sniff="WordPress.Files.FileName.InvalidClassFileName" signature="3d54fbc170cb22072be380291f59cb1031f54870"/>
+<violation file="includes/sync.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="229f80a751863e78e2482533eb38d02fdc472dea"/>
+<violation file="includes/sync.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="ad67d60f6684038da290ffaac5e5a074bfbc105c"/>
+<violation file="includes/sync.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="bb18d0e85bb590e5b11a5dd0cdca250a4b62bf9b"/>
+<violation file="includes/sync.php" sniff="WordPress.Security.ValidatedSanitizedInput.MissingUnslash" signature="6591cad033fb6e3202a87afffa2df36e655babbb"/>
+<violation file="includes/sync.php" sniff="WordPress.Security.ValidatedSanitizedInput.MissingUnslash" signature="8748430884da5fab09993ddd3547d6d5d4124179"/>
+<violation file="includes/sync.php" sniff="WordPress.WP.I18n.MissingTranslatorsComment" signature="3c79b87a537c8b686d8bdeb017e397a5a6a89dc1"/>
+<violation file="includes/sync.php" sniff="WordPress.WP.I18n.MissingTranslatorsComment" signature="57850020944fc03045d63401cd961ad24a531501"/>
+<violation file="includes/sync.php" sniff="WordPress.WP.I18n.MissingTranslatorsComment" signature="596548adf602765dda21aa6f7b75ee7169aca91e"/>
+<violation file="includes/sync.php" sniff="WordPress.WP.I18n.UnorderedPlaceholdersText" signature="596548adf602765dda21aa6f7b75ee7169aca91e"/>
+<violation file="plugins-showcase.php" sniff="WordPress.Files.FileName.InvalidClassFileName" signature="9166a7b7093b6ef318e436c6b16866e360ab4381"/>
+<violation file="templates/archive-plugins.php" sniff="Squiz.PHP.EmbeddedPhp.ContentAfterOpen" signature="3f68c4048191113caf6e05460a1a32f4c6d4879f"/>
+<violation file="templates/archive-plugins.php" sniff="Squiz.PHP.EmbeddedPhp.ContentBeforeEnd" signature="f30b55d32a7032cefbac87c6f9aed630a2676555"/>
+</phpcs-baseline>
+
