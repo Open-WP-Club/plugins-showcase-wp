@@ -212,7 +212,10 @@ class Plugins_Showcase_Blocks {
 				<?php if ( $query->have_posts() ) : ?>
 					<?php while ( $query->have_posts() ) :
 						$query->the_post(); ?>
-						<?php echo $this->render_plugin_card( get_the_ID(), $show_stars, $show_language ); ?>
+						<?php
+						// render_plugin_card() escapes every value it prints.
+						echo $this->render_plugin_card( get_the_ID(), $show_stars, $show_language ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						?>
 					<?php endwhile; ?>
 					<?php wp_reset_postdata(); ?>
 				<?php else : ?>
@@ -372,7 +375,7 @@ class Plugins_Showcase_Blocks {
 
 			<?php if ( $show_readme && $post->post_content ) : ?>
 				<div class="plugins-showcase-single-content">
-					<?php echo apply_filters( 'the_content', $post->post_content ); ?>
+					<?php echo apply_filters( 'the_content', $post->post_content ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- post content, filtered like any post. ?>
 				</div>
 			<?php endif; ?>
 		</div>
