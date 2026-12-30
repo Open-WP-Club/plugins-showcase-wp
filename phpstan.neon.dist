@@ -1,0 +1,10 @@
+includes:
+	- vendor/openwpclub/dev-tools/phpstan/openwpclub.neon
+
+parameters:
+	paths:
+		- plugins-showcase.php
+		- uninstall.php
+		- includes
+		- templates
+		- admin

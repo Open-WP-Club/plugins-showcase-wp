@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<ruleset name="plugins-showcase">
+	<description>Coding standard for plugins-showcase: the shared Open WP Club rules.</description>
+
+	<file>plugins-showcase.php</file>
+	<file>uninstall.php</file>
+	<file>includes</file>
+	<file>templates</file>
+	<file>admin</file>
+
+	<rule ref="OpenWPClub"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="plugins-showcase"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="plugins_showcase"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>
