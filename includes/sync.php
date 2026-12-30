@@ -113,7 +113,7 @@ class Plugins_Showcase_Sync {
 			wp_send_json_error( array( 'message' => __( 'Insufficient permissions', 'plugins-showcase' ) ) );
 		}
 
-		$repo = isset( $_POST['repo'] ) ? sanitize_text_field( $_POST['repo'] ) : '';
+		$repo = isset( $_POST['repo'] ) ? sanitize_text_field( wp_unslash( $_POST['repo'] ) ) : '';
 
 		if ( empty( $repo ) ) {
 			wp_send_json_error( array( 'message' => __( 'No repository specified', 'plugins-showcase' ) ) );
@@ -237,7 +237,7 @@ class Plugins_Showcase_Sync {
 			wp_send_json_error( array( 'message' => __( 'Insufficient permissions', 'plugins-showcase' ) ) );
 		}
 
-		$token = isset( $_POST['token'] ) ? sanitize_text_field( $_POST['token'] ) : '';
+		$token = isset( $_POST['token'] ) ? sanitize_text_field( wp_unslash( $_POST['token'] ) ) : '';
 
 		if ( empty( $token ) ) {
 			wp_send_json_error( array( 'message' => __( 'No token provided', 'plugins-showcase' ) ) );
